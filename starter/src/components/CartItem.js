@@ -1,17 +1,21 @@
-import { ChevronDown, ChevronUp } from '../icons';
-import { removeItem, increase, decrease } from '../features/cart/cartSlice';
-import { useDispatch } from 'react-redux';
+import { ChevronDown, ChevronUp } from "../icons";
+import {
+  removeItem,
+  increaseItem,
+  decreaseItem,
+} from "../feature/cart/cartSlice";
+import { useDispatch } from "react-redux";
 
-const CartItem = ({ id, img, title, price, amount }) => {
+function CartItems({ id, img, title, price, amount }) {
   const dispatch = useDispatch();
   return (
-    <article className='cart-item'>
+    <article className="cart-item">
       <img src={img} alt={title} />
       <div>
         <h4>{title}</h4>
-        <h4 className='item-price'>${price}</h4>
+        <h4 className="item-price">${price}</h4>
         <button
-          className='remove-btn'
+          className="remove-btn"
           onClick={() => {
             dispatch(removeItem(id));
           }}
@@ -21,22 +25,22 @@ const CartItem = ({ id, img, title, price, amount }) => {
       </div>
       <div>
         <button
-          className='amount-btn'
+          className="amount-btn"
           onClick={() => {
-            dispatch(increase({ id }));
+            dispatch(increaseItem({ id }));
           }}
         >
           <ChevronUp />
         </button>
-        <p className='amount'>{amount}</p>
+        <p className="amount">{amount}</p>
         <button
-          className='amount-btn'
+          className="amount-btn"
           onClick={() => {
             if (amount === 1) {
               dispatch(removeItem(id));
               return;
             }
-            dispatch(decrease({ id }));
+            dispatch(decreaseItem({ id }));
           }}
         >
           <ChevronDown />
@@ -44,5 +48,6 @@ const CartItem = ({ id, img, title, price, amount }) => {
       </div>
     </article>
   );
-};
-export default CartItem;
+}
+
+export default CartItems;
